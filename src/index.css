@@ -1,13 +1,211 @@
+:root {
+  --nav-color: #1a1e21;
+  --block-color: #212529;
+  --text-shadow-color: black;
+  --box-shadow-color: #0000003a;
+  --border-for-image: #3f7489;
+}
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-style: italic;
+  background-color: #212529;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.background {
+  width: 100vw;
+  height: 570px;
+  background-image: url("./images/download\ \(1\).jfif");
+  background-position-y: -40px;
+  background-size: cover;
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 130px;
+  overflow: hidden;
+  box-shadow: 0px 0px 40px black inset;
+  /* border-top: 30px solid #3f7489; */
+  border-bottom: 30px solid var(--border-for-image);
+}
+.overlay {
+  background: rgba(3, 3, 3, 0.322);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: -1;
+  left: 0;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background-color: #414240ac;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #212529;
+  border-radius: 20px;
+}
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+.nav-bar {
+  background-color: var(--nav-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+.search {
+  font-weight: 500;
+}
+.users {
+  margin-bottom: 100px;
+}
+.user-card {
+  width: 40%;
+  padding: 5px;
+  font-weight: 500;
+  flex-wrap: wrap;
+  margin-bottom: 100px;
+}
+/* .post-card { */
+/* width: 80%; */
+/* } */
+.card-style {
+  background: rgba(189, 181, 181, 0.1);
+  cursor: pointer;
+  border-radius: 10px;
+  color: white;
+  border-left: 6px solid var(--border-for-image);
+  box-shadow: 2px 2px 10px var(--box-shadow-color);
+  backdrop-filter: blur(20px);
+  text-shadow: 2px 2px 2px var(text-shadow-color);
+  -webkit-backdrop-filter: blur(20px);
+}
+a {
+  text-decoration: none !important;
+}
+.detail {
+  border-radius: 10px;
+  background-color: rgba(189, 181, 181, 0.1);
+  width: 70%;
+  color: white;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition: all 0.5s;
+  border-left: 6px solid var(--border-for-image);
+}
+.detail:hover {
+  margin-left: 40px;
+  box-shadow: 2px 2px 10px #0000003a;
+  text-shadow: 2px 2px 2px var(text-shadow-color);
+}
+
+.comment {
+  margin-bottom: 100px;
+}
+.card-image {
+  /* height: 40%; */
+  width: 10%;
+  border-radius: 20px;
+  border: 6px solid var(--box-shadow-color);
+  overflow: hidden;
+}
+.card-image img {
+  border-radius: 10px;
+}
+.loade {
+  text-shadow: 2px 2px 2px var(text-shadow-color);
+  letter-spacing: 2px;
+  margin-top: 200px;
+}
+.footer {
+  position: fixed;
+  bottom: 0px;
+  width: 100%;
+  background-color: var(--nav-color);
+  border-top: 5px solid var(--border-for-image);
+}
+.hero-section .welcom {
+  margin-left: 400px;
+  margin-top: 300px;
+  text-shadow: 2px 4px 6px black;
+  font-size: 3.5rem;
+}
+.user-button,
+.post-button,
+.comment-button {
+  /* margin-top: 800px; */
+  margin-bottom: 20px;
+}
+.close-popup-button {
+  padding: 2px 8px;
+  border-radius: 5px;
+  width: 10px;
+}
+.button-1 {
+  padding: 5px 30px 5px 30px;
+  width: auto;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--nav-color);
+  box-shadow: 2px 2px 2px var(text-shadow-color);
+  text-shadow: 2px 2px 2px var(text-shadow-color);
+  letter-spacing: 1px;
+}
+.creat-user-button:focus-visible,
+.creat-post-button:focus-visible,
+.creat-comment-button:focus-visible {
+  border: none;
+}
+
+.loader {
+  width: 100px;
+  height: 100px;
+  /* margin-top: 720px; */
+  flex-wrap: wrap;
+}
+
+.block {
+  width: 27px;
+  height: 27px;
+  background: var(--block-color);
+  animation: pulse 3s infinite;
+  &:nth-child(2),
+  &:nth-child(4) {
+    animation-delay: 250ms;
+  }
+  &:nth-child(3),
+  &:nth-child(5),
+  &:nth-child(7) {
+    animation-delay: 500ms;
+  }
+  &:nth-child(6),
+  &:nth-child(8) {
+    animation-delay: 750ms;
+  }
+  &:nth-child(9) {
+    animation-delay: 1s;
+  }
+}
+@keyframes pulse {
+  50% {
+    background: var(--border-for-image);
+    transform: scale(0.75);
+  }
+  100% {
+    background: var(--block-color);
+  }
+}
+.menu,
+.all-parent {
+  margin-top: 400px;
+}
+.home-card {
+  background: rgba(189, 181, 181, 0.1);
 }
